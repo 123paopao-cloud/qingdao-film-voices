@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>声音里的世界 · 青岛译制片口述记忆</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --paper:#f3ede1;
+  --paper-2:#eae2d2;
+  --ink:#1d1a16;
+  --ink-soft:#4a443b;
+  --red:#8c2f24;
+  --red-soft:#b4574a;
+  --gold:#a98a52;
+  --green:#2f4a3f;
+  --line:rgba(29,26,22,.16);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Noto Serif SC","Source Han Serif SC",Georgia,"Songti SC","SimSun",serif;
+  font-size:17px;
+  line-height:1.95;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);
+  background-size:4px 4px;opacity:.55;
+}
+img{display:block;max-width:100%}
+a{color:var(--red);text-decoration:none;border-bottom:1px solid rgba(140,47,36,.3)}
+a:hover{border-bottom-color:var(--red)}
+
+/* ---------- 顶部进度与导航 ---------- */
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--red);z-index:100;transition:width .15s linear}
+nav{
+  position:sticky;top:0;z-index:90;
+  background:rgba(243,237,225,.86);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;padding:12px 28px;
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+}
+.nav-mark{
+  font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.32em;
+  color:var(--ink-soft);text-transform:uppercase;
+}
+nav ul{display:flex;gap:4px;list-style:none;flex-wrap:wrap;margin-left:auto}
+nav li a{
+  font-family:"Noto Sans SC",sans-serif;font-size:12.5px;letter-spacing:.06em;
+  color:var(--ink-soft);border:0;padding:4px 9px;border-radius:2px;transition:.2s;
+}
+nav li a:hover{color:var(--red);background:rgba(140,47,36,.07)}
+nav li a.active{color:#fff;background:var(--red)}
+
+/* ---------- 首屏 ---------- */
+.hero{
+  position:relative;min-height:94vh;display:flex;flex-direction:column;
+  justify-content:center;padding:90px 28px 60px;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;background:url("dgm_cinema.jpg") center 34%/cover no-repeat;
+  filter:sepia(.42) grayscale(.2) contrast(.92) brightness(.9);
+  opacity:.72;transform:scale(1.03);
+}
+.hero-bg::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(243,237,225,.8) 0%,rgba(243,237,225,.22) 34%,rgba(243,237,225,.28) 62%,rgba(243,237,225,.92) 100%);
+}
+.hero-inner{position:relative;z-index:2;max-width:1080px;margin:0 auto;width:100%}
+.release{
+  display:flex;gap:16px;align-items:center;flex-wrap:wrap;
+  font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.24em;
+  color:var(--red);margin-bottom:34px;
+}
+.release span{display:inline-flex;align-items:center;gap:8px}
+.release i{display:block;width:26px;height:1px;background:var(--red);opacity:.6}
+h1{
+  font-size:clamp(46px,7.4vw,96px);line-height:1.14;font-weight:900;
+  letter-spacing:.06em;
+}
+h1 .thin{display:block;font-weight:400;font-size:clamp(26px,3.2vw,38px);line-height:1.4;letter-spacing:.2em;color:var(--ink-soft);margin-top:26px}
+.hero-lead{
+  max-width:640px;margin-top:40px;font-size:16.5px;color:var(--ink-soft);
+  border-left:3px solid var(--gold);padding-left:22px;
+}
+.hero-meta{
+  margin-top:46px;display:flex;gap:26px;flex-wrap:wrap;
+  font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.14em;color:var(--ink-soft);
+}
+.hero-meta b{display:block;font-size:13px;color:var(--ink);font-weight:500;letter-spacing:.1em;margin-top:2px}
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  font-family:"Noto Sans SC",sans-serif;font-size:11px;letter-spacing:.3em;color:var(--ink-soft);
+  display:flex;flex-direction:column;align-items:center;gap:8px;z-index:2;
+}
+.scroll-hint::after{content:"";width:1px;height:34px;background:linear-gradient(var(--ink-soft),transparent)}
+
+/* ---------- 胶片条 ---------- */
+.filmstrip{
+  background:#211e1a;padding:20px 0 34px;position:relative;
+}
+.filmstrip::before,.filmstrip::after{
+  content:"";position:absolute;left:0;right:0;height:14px;
+  background-image:radial-gradient(circle,#f3ede1 3px,transparent 3.5px);
+  background-size:26px 14px;background-repeat:repeat-x;opacity:.9;
+}
+.filmstrip::before{top:0}.filmstrip::after{bottom:0}
+.strip-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 28px}
+.strip-inner figure{position:relative;overflow:hidden;background:#211e1a}
+.strip-inner img{height:132px;width:100%;object-fit:cover;filter:sepia(.35) contrast(1.05) brightness(.95);transition:.5s}
+.strip-inner img:hover{filter:none;transform:scale(1.04)}
+.strip-inner figcaption{
+  position:static;padding:9px 10px 0;
+  font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.06em;line-height:1.6;
+  color:#cfc7b8;
+}
+
+/* ---------- 通用版式 ---------- */
+.wrap{max-width:980px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+section{padding:88px 0;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0}
+.sec-head{margin-bottom:44px}
+.sec-no{
+  font-family:"Noto Sans SC",sans-serif;font-size:12px;letter-spacing:.3em;color:var(--red);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+}
+.sec-no::after{content:"";flex:1;height:1px;background:var(--line)}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.3;font-weight:700;letter-spacing:.03em}
+.kicker{
+  margin-top:12px;font-family:"Noto Sans SC",sans-serif;font-size:12.5px;letter-spacing:.16em;color:var(--ink-soft);
+}
+p{margin-bottom:22px;color:var(--ink);text-align:justify}
+p.soft{color:var(--ink-soft)}
+.lead-note{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:"Noto Sans SC",sans-serif;font-size:11.5px;letter-spacing:.12em;
+  color:var(--red);border:1px solid rgba(140,47,36,.35);padding:5px 12px;border-radius:2px;
+}
+
+/* 引用 */
+.quote{
+  position:relative;margin:34px 0;padding:34px 34px 30px 46px;
+  background:linear-gradient(135deg,rgba(169,138,82,.10),rgba(255,255,255,.4));
+  border-left:3px solid var(--red);
+}
+.quote::before{
+  content:"“";position:absolute;left:12px;top:2px;
+  font-family:Georgia,serif;font-size:64px;line-height:1;color:rgba(140,47,36,.18);
+}
+.quote-label{
+  position:absolute;top:-10px;left:42px;background:var(--paper);padding:0 10px;
+  font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.24em;color:var(--red);
+}
+.quote p{
+  margin:0;font-family:"Kaiti SC","KaiTi","STKaiti",serif;font-size:18.5px;line-height:2.05;
+  color:#241f19;text-align:justify;
+}
+.quote.plain{background:none;border-left-width:3px;padding-left:30px}
+.quote.plain::before{display:none}
+
+/* 强调句 */
+.pull{
+  margin:52px auto;max-width:760px;text-align:center;
+  font-size:clamp(22px,3vw,31px);line-height:1.75;font-weight:600;color:var(--ink);
+  padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+}
+.pull em{font-style:normal;color:var(--red)}
+.pull small{
+  display:block;margin-top:14px;font-family:"Noto Sans SC",sans-serif;font-size:11px;
+  letter-spacing:.24em;color:var(--ink-soft);font-weight:400;
+}
+
+/* 图 */
+figure{margin:34px 0}
+figure img{
+  width:100%;filter:sepia(.22) contrast(1.04);
+  background:#d9d2c3;transition:filter .5s,transform .5s;
+}
+figure:hover img{filter:sepia(.05) contrast(1.06);transform:scale(1.012)}
+figcaption{
+  margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:11.5px;line-height:1.7;
+  letter-spacing:.08em;color:var(--ink-soft);display:flex;gap:8px;
+}
+figcaption::before{content:"▲";color:var(--gold);font-size:10px;line-height:2}
+
+/* 两栏 */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.duo figure{margin:0}
+.duo.equal figure img{height:330px;object-fit:cover;object-position:center 24%}
+
+/* 影院条目 */
+.venue{
+  display:grid;grid-template-columns:228px 1fr;gap:36px;align-items:start;
+  padding:34px 0;border-bottom:1px solid var(--line);
+}
+.venue:last-child{border-bottom:0}
+.venue h3{
+  font-size:22px;font-weight:700;letter-spacing:.03em;line-height:1.5;
+}
+.venue .tag{
+  margin-top:10px;font-family:"Noto Sans SC",sans-serif;font-size:10.5px;
+  letter-spacing:.14em;color:var(--ink-soft);line-height:2;
+}
+.venue p{margin:0;font-size:16.5px}
+.venue p strong{color:var(--red);font-weight:600}
+
+/* 档案补注 */
+.archive{
+  margin-top:44px;padding:28px 30px;border:1px solid var(--line);
+  background:rgba(255,255,255,.35);position:relative;
+}
+.archive h4{
+  font-family:"Noto Sans SC",sans-serif;font-size:11.5px;letter-spacing:.28em;
+  color:var(--green);margin-bottom:16px;font-weight:500;
+}
+.archive ul{list-style:none;display:grid;gap:10px}
+.archive li{
+  font-size:14.5px;color:var(--ink-soft);line-height:1.9;padding-left:16px;position:relative;
+}
+.archive li::before{content:"";position:absolute;left:0;top:.85em;width:6px;height:1px;background:var(--green)}
+
+/* 影音卡片 */
+.sound-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+.sound{
+  padding:22px 24px;background:rgba(255,255,255,.42);border-top:2px solid var(--ink);
+  transition:.3s;
+}
+.sound:hover{background:#fff;transform:translateY(-3px)}
+.sound b{font-size:20px;letter-spacing:.06em;display:block}
+.sound .works{font-size:14.5px;color:var(--red);margin:6px 0 8px;font-family:"Noto Sans SC",sans-serif;letter-spacing:.04em}
+.sound p{margin:0;font-size:14px;color:var(--ink-soft);line-height:1.85}
+
+/* 影片卡 */
+.films{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:10px}
+.film{display:flex;flex-direction:column}
+.film .poster{
+  position:relative;overflow:hidden;background:#1b1917;
+  height:360px;display:flex;justify-content:center;
+}
+.film .poster img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:saturate(.92) contrast(1.02)}
+.film .poster .badge{
+  position:absolute;top:12px;left:12px;background:rgba(243,237,225,.92);
+  font-family:"Noto Sans SC",sans-serif;font-size:10.5px;letter-spacing:.18em;
+  padding:4px 8px;color:var(--ink);
+}
+.film h3{margin-top:16px;font-size:22px;letter-spacing:.05em}
+.film .year{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;letter-spacing:.16em;color:var(--ink-soft);margin-top:4px}
+.film p{margin-top:12px;font-size:15px;line-height:1.9;color:var(--ink-soft);margin-bottom:0}
+
+/* 论点列表 */
+.points{list-style:none;display:grid;gap:0;margin:34px 0 0;border-top:1px solid var(--line)}
+.points li{padding:22px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:150px 1fr;gap:24px}
+.points b{font-size:16px;letter-spacing:.06em;color:var(--red)}
+.points span{font-size:15px;color:var(--ink-soft);line-height:1.9}
+
+/* 视频 */
+.video-box{
+  position:relative;margin-top:10px;background:#15130f;aspect-ratio:16/9;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.video-box video{width:100%;height:100%;object-fit:contain;background:#000}
+.video-ph{
+  position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;
+  gap:14px;color:#e8e1d3;text-align:center;padding:30px;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 44px),
+    radial-gradient(circle at 50% 40%,#2b2721,#131110 70%);
+}
+.video-ph.show{display:flex}
+.video-ph .picon{
+  width:64px;height:64px;border:1px solid rgba(232,225,211,.5);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:0;
+}
+.video-ph .picon::after{
+  content:"";width:0;height:0;border-left:16px solid #e8e1d3;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px;
+}
+.video-ph b{font-size:17px;letter-spacing:.12em;font-weight:600}
+.video-ph span{font-family:"Noto Sans SC",sans-serif;font-size:12.5px;line-height:2;letter-spacing:.06em;color:#bdb5a4;max-width:420px}
+
+/* 资源 */
+.sources{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px;margin-top:20px}
+.sources a{
+  font-family:"Noto Sans SC",sans-serif;font-size:13px;color:var(--ink-soft);
+  border-bottom:1px dotted rgba(29,26,22,.25);padding:7px 0;display:block;line-height:1.7;
+}
+.sources a:hover{color:var(--red)}
+.note{
+  margin-top:30px;padding:20px 24px;border-left:2px solid var(--gold);
+  font-size:13.5px;color:var(--ink-soft);line-height:1.95;background:rgba(169,138,82,.07);
+}
+
+/* 页脚 */
+footer{
+  background:#1d1a16;color:#cfc7b8;padding:56px 28px 40px;margin-top:0;
+}
+.foot-inner{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-end}
+.foot-inner h5{font-size:22px;letter-spacing:.14em;color:#f3ede1;font-weight:600}
+.foot-inner p{font-family:"Noto Sans SC",sans-serif;font-size:11.5px;letter-spacing:.16em;line-height:2.2;color:#9b9384;margin:6px 0 0}
+
+/* 动效（仅 JS 可用时启用，保证打印/无脚本时内容可见） */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+@media (max-width:900px){
+  .duo,.films,.sound-grid,.sources{grid-template-columns:1fr}
+  .venue{grid-template-columns:1fr;gap:12px}
+  .venue .tag{margin-top:2px}
+  .strip-inner{grid-template-columns:repeat(2,1fr)}
+  .points li{grid-template-columns:1fr;gap:6px}
+  nav ul{display:none}
+  .hero{min-height:88vh}
+  section{padding:62px 0}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark">口述记忆 · 青岛</div>
+    <ul>
+      <li><a href="#s1">城市底色</a></li>
+      <li><a href="#s2">银幕地图</a></li>
+      <li><a href="#s3">声音</a></li>
+      <li><a href="#s4">四部影片</a></li>
+      <li><a href="#s5">译制腔</a></li>
+      <li><a href="#s6">看的方式</a></li>
+      <li><a href="#s7">打开的窗</a></li>
+      <li><a href="#s8">采访影像</a></li>
+      <li><a href="#s9">资料</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ===== 首屏 ===== -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="release"><span>译制片口述史</span><i></i><span>青岛 · 1960s—1990s</span><i></i><span>采访整理</span></div>
+    <h1>声音里的世界
+      <span class="thin">青岛译制片口述记忆</span>
+    </h1>
+    <div class="hero-lead">
+      译制片在青岛的流行，不只是一段观影史。它连着这座城市的工业底子与开放程度，也连着一代人第一次“看见外国”的方式。本页依据口述采访整理，<b>引号内均为受访者原话</b>。
+  </div>
+  <div class="scroll-hint">向下阅读</div>
+</header>
+
+<!-- ===== 胶片条 ===== -->
+<div class="filmstrip">
+  <div class="strip-inner">
+    <figure><img src="dgm_cinema.jpg" alt="大光明电影院"><figcaption>台东 · 大光明电影院</figcaption></figure>
+    <figure><img src="hongxing_cinema.jpg" alt="红星电影院"><figcaption>中山路 · 红星电影院</figcaption></figure>
+    <figure><img src="zunyi_theatre.jpg" alt="遵义剧院"><figcaption>台东 · 遵义剧院</figcaption></figure>
+    <figure><img src="qingdao_theatre.jpg" alt="青岛剧院"><figcaption>李村路 · 青岛剧院</figcaption></figure>
+  </div>
+</div>
+
+<!-- ===== 01 城市底色 ===== -->
+<section id="s1">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">01 城市底色</div>
+      <h2>“上青天”的开放与工厂放映队</h2>
+      <div class="kicker">译制片为什么先在这里落地</div>
+    </div>
+
+    <p class="reveal">要讲青岛的译制片，得先讲青岛的工厂。口述一开始，受访者没有谈电影，而是先谈这座城市的工业身份与经济待遇——因为在那个年代，<b>看电影这件事，很多时候是由单位组织的</b>。</p>
+
+    <div class="quote reveal d1">
+      <div class="quote-label">采访原话</div>
+      <p>青岛那时因为殖民地等的原因，作为“上青天”（上海、青岛、天津三大轻工业基地）之一，开放较早，轻工业发展给国家带来了巨大的税收，因此国家会有相应的待遇，各个工厂和企业基本都有自己的电影放映队，特别是露天电影，大部分译制片电影和国内电影都是在厂里的露天电影院看的。</p>
+    </div>
+
+    <p class="reveal d2">这段话说清了译制片在青岛的“基础设施”：不是商业院线的排片，而是单位制生活里的放映队。工厂、企业、学校各自有放映能力，译制片就顺着这套网络，进入普通市民的日常。也因此，青岛人对外国电影的记忆，往往和“厂里”“大院”“幕布”这些词绑在一起。</p>
+  </div>
+</section>
+
+<!-- ===== 02 银幕地图 ===== -->
+<section id="s2">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">02 银幕地图</div>
+      <h2>从台东一路到中山路：看电影的地方</h2>
+      <div class="kicker">一座城市的观影地理</div>
+    </div>
+
+    <p class="reveal">口述里被反复提到的几个地名，拼出了一张 20 世纪 50—90 年代的青岛观影地图：台东一路的大光明、福寺路的遵义剧院、李村路的青岛剧院、中山路的红星，再加上各厂大院里那块周末才亮的幕布。</p>
+
+    <div style="margin-top:46px">
+      <div class="venue reveal">
+        <div>
+          <h3>台东大光明电影院</h3>
+          <div class="tag">台东一路<br>学校组织观影首选</div>
+        </div>
+        <p>建于 1960 年前后，原位于台东路，面向普通市民，是大多数学校组织看电影的首选，大量译制片在这里面向大众普及。<strong>三位受访者都提到，自己第一次看电影就是在这里。</strong>他们在这里看过的影片有《泰坦尼克号》《卖花姑娘》《流浪者》，基本都是译制片；国产片较少，例如《妈妈再爱我一次》。</p>
+      </div>
+
+      <div class="venue reveal">
+        <div>
+          <h3>遵义剧院</h3>
+          <div class="tag">福寺路 4 号<br>前身光陆戏院</div>
+        </div>
+        <p>同样是学校经常组织观影的地方，位于福寺路 4 号。它的前身是 1928 年台东商业市场东南角的商业舞台（后称光陆戏院），1966 年更名遵义剧院，除京剧、话剧演出外也常年放映电影，是台东另一块重要的银幕。</p>
+      </div>
+
+      <div class="venue reveal">
+        <div>
+          <h3>青岛剧院</h3>
+          <div class="tag">李村路 12 号<br>放映与演出并用</div>
+        </div>
+        <p>位于李村路。除了放电影，它也承担话剧、戏曲等演出，是老青岛人记忆里的“一类影院”，看电影和看演出常常在同一个门厅里排队。</p>
+      </div>
+
+      <div class="venue reveal">
+        <div>
+          <h3>红星电影院</h3>
+          <div class="tag">中山路 61 号<br>逛街与观影的交叉点</div>
+        </div>
+        <p>位于中山路。逛街、约会、看电影常常连在一起，这里长期是中山路商圈最热闹的文化地标之一，也是很多青岛人关于“去市里看电影”的最初印象。</p>
+      </div>
+
+      <div class="venue reveal">
+        <div>
+          <h3>厂区大院 · 露天电影</h3>
+          <div class="tag">周末放映<br>自带小板凳</div>
+        </div>
+        <p>周末大院里经常放电影。放映队、露天幕布、自带的小板凳，构成了单位制生活里最固定的娱乐节目，也是译制片最日常的入口。</p>
+      </div>
+    </div>
+
+    <div class="duo" style="margin-top:44px">
+      <figure class="reveal">
+        <img src="dgm_cinema.jpg" alt="大光明电影院门前的人群">
+        <figcaption>大光明电影院门前，上世纪 70 年代（电影《暗礁》镜头）。来源：青岛城市档案论坛 / 观海新闻</figcaption>
+      </figure>
+      <figure class="reveal d1">
+        <img src="hongxing_cinema.jpg" alt="红星电影院">
+        <figcaption>上世纪 80 年代初的红星电影院，中山路 61 号。张岩摄，来源：青岛城市档案论坛</figcaption>
+      </figure>
+    </div>
+
+    <figure class="reveal" style="margin-top:34px">
+      <img src="openair.jpg" alt="厂区露天电影">
+      <figcaption>厂矿院落的露天放映，幕布前坐满了自带板凳的观众。来源：中国航天报</figcaption>
+    </figure>
+
+    <div class="archive reveal">
+      <h4>档案补注 · 据青岛城市档案资料核对</h4>
+      <ul>
+        <li>大光明电影院位于台东一路，是解放后青岛新建的第一座电影院，具备 20 世纪 50 年代的设施水平；1993 年改造为多厅影院，2008 年 3 月停止放映。</li>
+        <li>遵义剧院在福寺路 4 号，前身为 1928 年建成的商业舞台、后称光陆戏院，1966 年更名遵义剧院，约 1225 座，兼演戏剧与放映电影；2000 年代初拆除，原址建起万达影城。</li>
+        <li>青岛剧院位于李村路 12 号，原名青岛映画剧场，建筑面积 2407 平方米、约 800 座；2000 年停业，2009 年拆除。</li>
+        <li>红星电影院在中山路 61 号，1979 年就地重建，1988 年成为青岛首家立体声影院，2004 年在中山路改造中拆除。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 03 声音 ===== -->
+<section id="s3">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">03 声音的记忆</div>
+      <h2>四个名字，一代人的“外国嗓音”</h2>
+      <div class="kicker">配音演员与译制厂</div>
+    </div>
+
+    <p class="reveal">在口述里，受访者先记住的不是演员的脸，而是声音。他点名的四位配音演员，几乎定义了那一代人对“外国人怎么说话”的想象。</p>
+
+    <div class="sound-grid">
+      <div class="sound reveal">
+        <b>童自荣</b>
+        <div class="works">《佐罗》《茜茜公主》</div>
+        <p>声线华丽清亮，在《佐罗》中一人分饰佐罗与假总督两角，让“侠客”有了中文的声音。</p>
+      </div>
+      <div class="sound reveal d1">
+        <b>丁建华</b>
+        <div class="works">女主角配音的代表</div>
+        <p>柔和细腻，是上译厂黄金年代最具辨识度的女声之一。</p>
+      </div>
+      <div class="sound reveal d2">
+        <b>毕克</b>
+        <div class="works">《老枪》《追捕》</div>
+        <p>低沉、克制，杜丘的中文声音即出自他，“硬汉”的气质有一半来自这副嗓子。</p>
+      </div>
+      <div class="sound reveal d3">
+        <b>刘广宁</b>
+        <div class="works">《魂断蓝桥》</div>
+        <p>甜美里带着悲剧感，把爱情片的哀婉留在了收音机与银幕之外。</p>
+      </div>
+    </div>
+
+    <p class="reveal">这些声音，最初都是在影院里被听见的。台东的遵义剧院、李村路的青岛剧院，是口述中反复出现的两块银幕。</p>
+
+    <div class="duo equal" style="margin-top:34px">
+      <figure class="reveal">
+        <img src="zunyi_theatre.jpg" alt="遵义剧院">
+        <figcaption>台东遵义剧院，2002 年。门楣上是“遵义剧院”招牌，楼下已是电器商城。毛卫东摄，来源：青岛城市档案论坛</figcaption>
+      </figure>
+      <figure class="reveal d1">
+        <img src="qingdao_theatre.jpg" alt="青岛剧院">
+        <figcaption>李村路上的青岛剧院，原名青岛映画剧场。梁汉杰提供，来源：青岛城市档案论坛</figcaption>
+      </figure>
+    </div>
+
+    <p class="reveal" style="margin-top:34px">口述提到的译制厂有三家：<b>上译厂、长影译制、八一厂</b>。它们各有专门的翻译和配音演员，也因此形成了不同的声音风格。对观众而言，这些厂名往往不出现在片头显眼处，却决定了耳边的整个世界。</p>
+  </div>
+</section>
+
+<!-- ===== 04 四部影片 ===== -->
+<section id="s4">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">04 片单</div>
+      <h2>四部片子，四种“外国”</h2>
+      <div class="kicker">朝鲜、日本、法国、法国的另一面</div>
+    </div>
+
+    <p class="reveal">受访者印象最深的四部译制片，恰好覆盖了四种完全不同的想象：苦难叙事、都市硬汉、侠客传奇、战争喜剧。</p>
+
+    <div class="quote plain reveal d1">
+      <div class="quote-label">片源构成 · 采访原话</div>
+      <p>前社会主义国家，包括前苏联、南斯拉夫、朝鲜。还有一些欧洲国家，美国比较少，美国的译制片一般是在 90 年代以后了，但是那个时候国内的译制片已经开始在走下坡路了。</p>
+    </div>
+
+    <div class="films" style="margin-top:40px">
+      <article class="film reveal">
+        <div class="poster"><img src="poster_flower.jpg" alt="《卖花姑娘》海报"><span class="badge">朝鲜 · 1972</span></div>
+        <h3>《卖花姑娘》</h3>
+        <div class="year">苦难叙事 · 全民观看</div>
+        <p>旧时代朝鲜底层少女花妮，一家人遭受地主残酷压榨：母亲劳累病逝，妹妹被地主婆烫瞎双眼，哥哥入狱。花妮靠卖花谋生，饱尝人间疾苦，最后哥哥投身革命，一家人的苦难汇聚成对压迫者的反抗。影片基调悲怆，70 年代引进国内，是当年全民观看的经典，塑造了国内观众对朝鲜、对革命苦难叙事的认知。</p>
+      </article>
+
+      <article class="film reveal d1">
+        <div class="poster"><img src="poster_chase.jpg" alt="《追捕》海报"><span class="badge">日本 · 1978 引进</span></div>
+        <h3>《追捕》</h3>
+        <div class="year">都市硬汉 · 改革开放初年的文化冲击</div>
+        <p>检察官杜丘被人诬陷杀人，被迫逃亡。一边躲避警方追捕，一边独自追查幕后真凶，途中遇到牧场少女真由美，二人相伴，最终揭开阴谋、洗清冤屈。影片塑造了“硬汉”（tough guy）形象，也重构了大众对日本社会、都市生活的想象。</p>
+      </article>
+
+      <article class="film reveal">
+        <div class="poster"><img src="poster_zorro.jpg" alt="《佐罗》海报"><span class="badge">法国 / 意大利 · 1978</span></div>
+        <h3>《佐罗》</h3>
+        <div class="year">侠客文化 · 童自荣“封神”</div>
+        <p>南美洲新阿拉贡，在西班牙殖民统治下百姓饱受暴政欺压。贵族唐·迭戈白天伪装成懦弱胆小的总督，夜里化身蒙面侠客佐罗，仗剑惩恶扬善，对抗残暴的威尔塔上校，为民伸张正义。上译厂童自荣的配音封神，造就一代人的侠客文化想象。</p>
+      </article>
+
+      <article class="film reveal d1">
+        <div class="poster"><img src="poster_vadrouille.jpg" alt="《虎口脱险》海报"><span class="badge">法国 · 1966</span></div>
+        <h3>《虎口脱险》</h3>
+        <div class="year">战争喜剧 · 最出名的法国译制片</div>
+        <p>二战德军占领巴黎，英国轰炸机被击落，几名英军飞行员跳伞失散。法国油漆匠、乐队指挥两个普通小人物，冒着风险帮助英军躲避德军搜捕，用“鸳鸯茶”作接头暗号，一路斗智斗勇、幽默搞笑，最终帮助英军逃到中立国瑞士。是国内最出名的法国喜剧译制片。</p>
+      </article>
+    </div>
+    <p class="soft reveal" style="margin-top:26px;font-size:13px">海报均为公开历史资料，仅作课程汇报展示之用。</p>
+  </div>
+</section>
+
+<!-- ===== 05 译制腔 ===== -->
+<section id="s5">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">05 译制腔</div>
+      <h2>不是口音，是“二次加工”</h2>
+      <div class="kicker">翻译、配音与一套声音表演体系</div>
+    </div>
+
+    <p class="reveal">“译制腔”常被当作一种略显夸张的说话方式，但在受访者看来，它更接近一套生产流程的产物：先有翻译，再有配音演员的再表演。</p>
+
+    <div class="quote reveal d1">
+      <div class="quote-label">关于翻译 · 采访原话</div>
+      <p>翻译的基本都很好，印象比较深的：“杜秋，你看多么蓝的天，走过去，你可以融化在那蓝天里”。我们现在看中文译文的电影，有时候不能很好的理解，译制片的翻译是译制片厂专门做的，能够帮助我们快速进入情节。</p>
+    </div>
+
+    <div class="quote reveal d1">
+      <div class="quote-label">关于译制腔 · 采访原话</div>
+      <p>当时国内有一些专门做译制片的厂，例如上译厂、长影译制、八一厂，这些电影厂都有专门的翻译和译制片配音演员，会对配音进行专门的打磨，这涉及到一个学术问题——“二次加工”，会在原来的基础上做一些理解，这些理解就在配音演员的情绪、语调等当中体现。</p>
+    </div>
+
+    <p class="reveal d2">“二次加工”这四个字，把译制片的生产链条说透了：翻译先把台词做成可读的中文，配音演员再在录音棚里把情绪、停顿、重音重新演一遍。观众听到的不是“外国人在说中文”，而是一次被工业化打磨过的声音表演——它既是翻译，也是表演，还是那个年代少见的“跨语言的情感转译”。</p>
+
+    <div class="pull reveal">
+      译制腔不是模仿外国人说话，<br>而是把外语的<em>情绪结构</em>，改写成中文的<em>声音表演</em>。
+      <small>口述整理 · 编者按</small>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 06 看的方式 ===== -->
+<section id="s6">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">06 看的方式</div>
+      <h2>从“听”到“读”：字幕改变了什么</h2>
+      <div class="kicker">译制片与原声字幕的体验差异</div>
+    </div>
+
+    <p class="reveal">同一个故事，译制片和原声字幕给出的其实是两种不同的“看法”。前者替你完成了语言转换，后者把转换交回给观众。</p>
+
+    <div class="quote reveal d1">
+      <div class="quote-label">采访原话</div>
+      <p>观众听和看的体验方式发生了巨大变化，我们这代人没有经历过看译制片的过程，没有对比就没有太大的感触，而看过译制片的人感触则比较大，看译制片能够比较快地融入到电影的情节当中，因为它不牵扯太多的语言的隔阂。看现在的原声片和字幕呢，因为人的眼睛接触到汉字，然后再产生意思，再对上电影的画面，它需要一个配合的过程，这就是我们现在外国语学院搞的一个眼动实验室，外语和母语对思维的影响是有差异的。</p>
+    </div>
+
+    <p class="reveal d2">这段话里有一个很具体的观察：字幕观看多了一道“读字—理解—对位画面”的工序。译制片把这道工序提前替观众做完了，所以“不牵扯太多语言的隔阂”；而字幕把工序留给观众，于是产生了眼动、注意力分配与理解节奏上的差异。对没有经历过译制片时代的人来说，这种差异几乎无法被感知——<b>没有对比，就没有感触</b>。</p>
+  </div>
+</section>
+
+<!-- ===== 07 打开的窗 ===== -->
+<section id="s7">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">07 一扇打开的窗</div>
+      <h2>译制片留下的，不只是一批电影</h2>
+      <div class="kicker">认知地图、价值语汇与文化软实力</div>
+    </div>
+
+    <div class="quote reveal">
+      <div class="quote-label">采访原话</div>
+      <p>它塑造了一个人对于国外的生活也好、文化也好、历史也好，打下了一个基础性的概念。一说到什么事情，就有了先入为主的概念，例如《列宁在 1918》中的台词：“面包会有的，牛奶也会有的”，这形成了我们部分人的人生观、价值观，包括战胜困难的勇气和乐观，这些困难都是暂时的，牛奶会有的，面包也会有的。我还是这样说，译制片它敞开了一扇窗户，让封闭的国人在 60 年代、70 年代、80 年代，看到了这些个国外的生活方式。其实还是在宣扬一种社会观念，电影是文化的一个强者，一个国家软实力的展现，它会让你看到这个国家很多情况下经过艺术包装的真实的一面，同时也极大地丰富了中国人的业余文化生活。</p>
+    </div>
+
+    <ul class="points">
+      <li class="reveal"><b>认知地图</b><span>国外的街道、衣着、家庭关系、城市节奏，先在银幕上被看见，再成为日常谈资里的“先入为主”。</span></li>
+      <li class="reveal d1"><b>价值语汇</b><span>“面包会有的，牛奶也会有的”这类台词脱离影片，变成普通人自我鼓励的说法，进入人生观层面。</span></li>
+      <li class="reveal d2"><b>文化软实力</b><span>电影被视作“文化的一个强者”，它输出的不是新闻，而是经过艺术包装的真实感与生活方式。</span></li>
+    </ul>
+
+    <div class="pull reveal" style="margin-top:56px">
+      “译制片它敞开了一扇窗户。”
+      <small>受访者原话</small>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 08 影像 ===== -->
+<section id="s8">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">08 采访影像</div>
+      <h2>听见口述本身</h2>
+      <div class="kicker">Interview footage</div>
+    </div>
+
+    <p class="reveal">文字整理会磨平语气，影像保留了停顿、重音和那些说不下去的地方。以下为本次采访的影像记录，全长约 12 分钟。</p>
+
+    <figure class="reveal">
+      <img src="interview_still.jpg" alt="采访现场">
+      <figcaption>采访现场。受访者正在回忆配音演员的名字（视频截帧）</figcaption>
+    </figure>
+
+    <div class="video-box reveal d1">
+      <video id="interviewVideo" controls playsinline preload="metadata">
+        <source src="interview.mp4" type="video/mp4">
+      </video>
+      <div class="video-ph" id="videoPh">
+        <div class="picon"></div>
+        <b>采访影像待接入</b>
+        <span>把采访视频（MP4）放进本页同目录的 assets 文件夹，并命名为 interview.mp4，刷新即可播放。</span>
+      </div>
+    </div>
+    <p class="soft reveal" style="margin-top:16px;font-size:13px">视频已转码为 H.264（960×544）以兼容各类浏览器；若文件缺失或编码不支持，此处会显示占位提示。</p>
+  </div>
+</section>
+
+<!-- ===== 09 资料 ===== -->
+<section id="s9">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-no">09 资料与说明</div>
+      <h2>文本依据与图片来源</h2>
+      <div class="kicker">References</div>
+    </div>
+
+    <p class="reveal">本页文字依据《译制片采访记录整理》改写，章节标题经过重拟；引号内文字保留受访者原话，仅作必要的错字与标点清理。影院年代与沿革信息据青岛城市档案类公开资料核对，附于各章“档案补注”。</p>
+
+    <div class="sources reveal d1">
+      <a href="https://c.m.163.com/news/a/KJ2C7JED0543B6OX.html" target="_blank" rel="noopener">大光明电影院最早的老照片（网易 / 青岛城市档案）</a>
+      <a href="https://c.m.163.com/news/a/JH6BN4MO0543B6OX.html" target="_blank" rel="noopener">中山路上的红星电影院（网易 / 青岛城市档案）</a>
+      <a href="http://m.toutiao.com/group/7117953920483508740/" target="_blank" rel="noopener">青岛剧院与李村路（青岛故事）</a>
+      <a href="http://zhuanti.spacechina.com/n952643/n952691/c993717/content.html" target="_blank" rel="noopener">7414 厂露天影院（中国航天报）</a>
+      <a href="https://m.sohu.com/a/132445122_225419/" target="_blank" rel="noopener">上海电影译制厂 60 年（搜狐）</a>
+      <a href="http://m.toutiao.com/group/6985461128595800576/" target="_blank" rel="noopener">长春电影制片厂的 21 张照片</a>
+      <a href="https://www.goldposter.com/zh/movie/658833/" target="_blank" rel="noopener">《卖花姑娘》海报（GoldPoster）</a>
+      <a href="https://huaban.com/pins/1148028855/" target="_blank" rel="noopener">《追捕》中文手绘海报</a>
+    </div>
+
+    <div class="note reveal d2">
+      说明：页面中的影院、译制厂与影片海报图片均来自公开网络历史资料，版权归原作者或收藏者所有，此处仅用于课程汇报与非商业性展示；如需公开发布，建议替换为已获授权的图像。
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      <h5>声音里的世界</h5>
+      <p>青岛译制片口述记忆 · 采访整理</p>
+    </div>
+    <p>口述 / 整理：采访记录整理稿<br>页面编辑：2026.11</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- 滚动进度 ---------- */
+var bar = document.getElementById('progress');
+function onScroll(){
+  var h = document.documentElement.scrollHeight - window.innerHeight;
+  var y = window.scrollY || document.documentElement.scrollTop;
+  bar.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+
+/* ---------- 入场动效 ---------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+/* ---------- 导航高亮 ---------- */
+var links = Array.prototype.slice.call(document.querySelectorAll('nav ul a'));
+var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+var navIO = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      links.forEach(function(l){ l.classList.remove('active'); });
+      var idx = secs.indexOf(e.target);
+      if(idx > -1) links[idx].classList.add('active');
+    }
+  });
+}, {rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(function(s){ if(s) navIO.observe(s); });
+
+/* ---------- 视频占位 ---------- */
+(function(){
+  var v = document.getElementById('interviewVideo');
+  var ph = document.getElementById('videoPh');
+  if(!v || !ph) return;
+  function fail(){ ph.classList.add('show'); v.style.display = 'none'; }
+  v.addEventListener('error', fail, true);
+  var src = v.querySelector('source');
+  if(src) src.addEventListener('error', fail);
+  v.addEventListener('loadeddata', function(){ ph.classList.remove('show'); v.style.display = ''; });
+  setTimeout(function(){ if(v.readyState === 0) fail(); }, 1600);
+})();
+</script>
+</body>
+</html>
