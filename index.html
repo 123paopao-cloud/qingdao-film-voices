@@ -167,6 +167,10 @@ p.soft{color:var(--ink-soft)}
 }
 .quote.plain{background:none;border-left-width:3px;padding-left:30px}
 .quote.plain::before{display:none}
+.quote .hl{
+  color:var(--red);font-weight:700;
+  background:linear-gradient(transparent 62%,rgba(140,47,36,.13) 62%);
+}
 
 /* 强调句 */
 .pull{
@@ -380,9 +384,9 @@ footer{
     <ul>
       <li><a href="#profile">受访者</a></li>
       <li><a href="#s1">城市底色</a></li>
-      <li><a href="#s2">银幕地图</a></li>
-      <li><a href="#s3">声音</a></li>
-      <li><a href="#s4">四部影片</a></li>
+      <li><a href="#s2">票价与节日</a></li>
+      <li><a href="#s3">声音的记忆</a></li>
+      <li><a href="#s4">片单</a></li>
       <li><a href="#s5">译制腔</a></li>
       <li><a href="#s6">看的方式</a></li>
       <li><a href="#s7">打开的窗</a></li>
@@ -433,7 +437,7 @@ footer{
         <div><span>现职业</span><b>英语教师</b></div>
       </div>
       <p>本页所有引号内的文字，都出自这两轮采访。</p>
-      <p>他生于 1968 年 2 月，出生在厂区里，是典型的厂子弟，如今是一名英语老师。这三重身份，恰好解释了这份口述的重心所在：<b>他的电影启蒙不在商业院线，而在厂里的放映队和大院那块周末才亮的幕布</b>；60 后的成长时段，覆盖了译制片从普及到退潮的整个过程；而作为英语老师，他对声音本身比常人更敏感，也更能讲清译制腔、原声与字幕之间的差别。</p>
+      <p>他生于 1968 年，出生在厂区里，是典型的厂子弟，如今是一名英语老师。60 后的成长时段，覆盖了译制片从普及到退潮的整个过程；而作为英语老师，他对声音本身比常人更敏感，也更能讲清译制腔、原声与字幕之间的差别。</p>
     </div>
   </div>
 </section>
@@ -470,16 +474,14 @@ footer{
   </div>
 </section>
 
-<!-- ===== 02 银幕地图 ===== -->
+<!-- ===== 02 票价与节日 ===== -->
 <section id="s2">
   <div class="wrap">
     <div class="sec-head reveal">
-      <div class="sec-no">02 银幕地图</div>
-      <h2>从台东一路到中山路：看电影的地方</h2>
-      <div class="kicker">一座城市的观影地理</div>
+      <div class="sec-no">02 票价与节日</div>
+      <h2>一毛钱一张票，看电影是件大事</h2>
+      <div class="kicker">票价、规矩与“节日性的东西”</div>
     </div>
-
-    <p class="reveal">口述里被反复提到的几个地名，拼出了一张 20 世纪 50—90 年代的青岛观影地图：台东一路的大光明、福寺路的遵义剧院、李村路的青岛剧院、中山路的红星，再加上各厂大院里那块周末才亮的幕布。</p>
 
     <div class="quote reveal d1">
       <div class="quote-label">关于票价与规矩 · 采访原话</div>
@@ -490,49 +492,7 @@ footer{
 
     <div class="quote reveal d2">
       <div class="quote-label">采访原话</div>
-      <p>那时候家里也没有电视呀，娱乐活动非常的少，那你咋办呢？那看电影成了一个娱乐活动，成了一个节日性的东西。</p>
-    </div>
-
-    <div style="margin-top:46px">
-      <div class="venue reveal">
-        <div>
-          <h3>台东大光明电影院</h3>
-          <div class="tag">台东一路<br>学校组织观影首选</div>
-        </div>
-        <p>建于 1960 年前后，原位于台东路，面向普通市民，是大多数学校组织看电影的首选，大量译制片在这里面向大众普及。<strong>三位受访者都提到，自己第一次看电影就是在这里。</strong>他们在这里看过的影片有《泰坦尼克号》《卖花姑娘》《流浪者》，基本都是译制片；国产片较少，例如《妈妈再爱我一次》。</p>
-      </div>
-
-      <div class="venue reveal">
-        <div>
-          <h3>遵义剧院</h3>
-          <div class="tag">福寺路 4 号<br>前身光陆戏院</div>
-        </div>
-        <p>同样是学校经常组织观影的地方，位于福寺路 4 号。它的前身是 1928 年台东商业市场东南角的商业舞台（后称光陆戏院），1966 年更名遵义剧院，除京剧、话剧演出外也常年放映电影，是台东另一块重要的银幕。</p>
-      </div>
-
-      <div class="venue reveal">
-        <div>
-          <h3>青岛剧院</h3>
-          <div class="tag">李村路 12 号<br>放映与演出并用</div>
-        </div>
-        <p>位于李村路。除了放电影，它也承担话剧、戏曲等演出，是老青岛人记忆里的“一类影院”，看电影和看演出常常在同一个门厅里排队。</p>
-      </div>
-
-      <div class="venue reveal">
-        <div>
-          <h3>红星电影院</h3>
-          <div class="tag">中山路 61 号<br>逛街与观影的交叉点</div>
-        </div>
-        <p>位于中山路。逛街、约会、看电影常常连在一起，这里长期是中山路商圈最热闹的文化地标之一，也是很多青岛人关于“去市里看电影”的最初印象。</p>
-      </div>
-
-      <div class="venue reveal">
-        <div>
-          <h3>厂区大院 · 露天电影</h3>
-          <div class="tag">周末放映<br>自带小板凳</div>
-        </div>
-        <p>周末大院里经常放电影。放映队、露天幕布、自带的小板凳，构成了单位制生活里最固定的娱乐节目，也是译制片最日常的入口。</p>
-      </div>
+      <p>那时候家里也没有电视呀，娱乐活动非常的少，那你咋办呢？那看电影成了一个娱乐活动，成了一个<strong class="hl">节日性的东西</strong>。</p>
     </div>
 
     <div class="duo" style="margin-top:44px">
@@ -550,56 +510,27 @@ footer{
       <img src="openair.jpg" alt="厂区露天电影">
       <figcaption>厂矿院落的露天放映，幕布前坐满了自带板凳的观众。来源：中国航天报</figcaption>
     </figure>
-
-    <div class="archive reveal">
-      <h4>档案补注 · 据青岛城市档案资料核对</h4>
-      <ul>
-        <li>大光明电影院位于台东一路，是解放后青岛新建的第一座电影院，具备 20 世纪 50 年代的设施水平；1993 年改造为多厅影院，2008 年 3 月停止放映。</li>
-        <li>遵义剧院在福寺路 4 号，前身为 1928 年建成的商业舞台、后称光陆戏院，1966 年更名遵义剧院，约 1225 座，兼演戏剧与放映电影；2000 年代初拆除，原址建起万达影城。</li>
-        <li>青岛剧院位于李村路 12 号，原名青岛映画剧场，建筑面积 2407 平方米、约 800 座；2000 年停业，2009 年拆除。</li>
-        <li>红星电影院在中山路 61 号，1979 年就地重建，1988 年成为青岛首家立体声影院，2004 年在中山路改造中拆除。</li>
-      </ul>
-    </div>
   </div>
 </section>
 
-<!-- ===== 03 声音 ===== -->
+<!-- ===== 03 声音的记忆 ===== -->
 <section id="s3">
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-no">03 声音的记忆</div>
-      <h2>四个名字，一代人的“外国嗓音”</h2>
-      <div class="kicker">配音演员与译制厂</div>
+      <h2>先记住的是声音，不是脸</h2>
+      <div class="kicker">童自荣与译制厂</div>
     </div>
 
-    <p class="reveal">在口述里，受访者先记住的不是演员的脸，而是声音。他点名的四位配音演员，几乎定义了那一代人对“外国人怎么说话”的想象。</p>
+    <p class="reveal">在口述里，受访者先记住的不是演员的脸，而是声音。他点名的是上译厂的童自荣——一个光靠嗓子就能让人“爱上”的声音。</p>
 
-    <div class="sound-grid">
-      <div class="sound reveal">
-        <b>童自荣</b>
-        <div class="works">《佐罗》《茜茜公主》</div>
-        <p>声线华丽清亮，在《佐罗》中一人分饰佐罗与假总督两角，让“侠客”有了中文的声音。</p>
-      </div>
-      <div class="sound reveal d1">
-        <b>丁建华</b>
-        <div class="works">女主角配音的代表</div>
-        <p>柔和细腻，是上译厂黄金年代最具辨识度的女声之一。</p>
-      </div>
-      <div class="sound reveal d2">
-        <b>毕克</b>
-        <div class="works">《老枪》《追捕》</div>
-        <p>低沉、克制，杜丘的中文声音即出自他，“硬汉”的气质有一半来自这副嗓子。</p>
-      </div>
-      <div class="sound reveal d3">
-        <b>刘广宁</b>
-        <div class="works">《魂断蓝桥》</div>
-        <p>甜美里带着悲剧感，把爱情片的哀婉留在了收音机与银幕之外。</p>
-      </div>
+    <div class="sound reveal" style="margin-top:26px;max-width:760px">
+      <b>童自荣</b>
+      <div class="works">《佐罗》</div>
+      <p>上海电影译制厂配音演员，声线华丽清亮，在《佐罗》中一人分饰佐罗与假总督两角，让“侠客”有了中文的声音。</p>
     </div>
 
-    <p class="reveal">这些声音，最初都是在影院里被听见的。台东的遵义剧院、李村路的青岛剧院，是口述中反复出现的两块银幕。</p>
-
-    <div class="quote reveal d1">
+    <div class="quote reveal d1" style="margin-top:34px">
       <div class="quote-label">关于童自荣 · 采访原话</div>
       <p>童自荣就非常好，因为他是我们这一代的偶像。虽然没有见过这个人——小的时候没有见过，那时候媒体方式太单一。后来见到了，小老头啊，个子不高，但声音是太好了。就听到了声音，你就能爱上这个人。光听声音就是潇洒到那种程度，你觉得这个人就是他配音的那个人的样子。</p>
     </div>
@@ -631,11 +562,11 @@ footer{
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="sec-no">04 片单</div>
-      <h2>四部片子，四种“外国”</h2>
-      <div class="kicker">朝鲜、日本、法国、法国的另一面</div>
+      <h2>四个国家，四部片子</h2>
+      <div class="kicker">朝鲜 · 日本 · 法国 · 美国（电视）</div>
     </div>
 
-    <p class="reveal">受访者印象最深的四部译制片，恰好覆盖了四种完全不同的想象：苦难叙事、都市硬汉、侠客传奇、战争喜剧。</p>
+    <p class="reveal">被他反复提起的几部片子，分属四个国家，也分属影院与电视两个年代。</p>
 
     <div class="quote plain reveal d1">
       <div class="quote-label">片源构成 · 采访原话</div>
@@ -677,10 +608,10 @@ footer{
       </article>
 
       <article class="film reveal d1">
-        <div class="poster"><img src="poster_vadrouille.jpg" alt="《虎口脱险》海报"><span class="badge">法国 · 1966</span></div>
-        <h3>《虎口脱险》</h3>
-        <div class="year">战争喜剧 · 最出名的法国译制片</div>
-        <p>二战德军占领巴黎，英国轰炸机被击落，几名英军飞行员跳伞失散。法国油漆匠、乐队指挥两个普通小人物，冒着风险帮助英军躲避德军搜捕，用“鸳鸯茶”作接头暗号，一路斗智斗勇、幽默搞笑，最终帮助英军逃到中立国瑞士。是国内最出名的法国喜剧译制片。</p>
+        <div class="poster"><img src="poster_atlantis.jpg" alt="《大西洋底来的人》海报"><span class="badge">美国 · 1980 央视译制</span></div>
+        <h3>《大西洋底来的人》</h3>
+        <div class="year">科幻连续剧 · 从影院走进客厅</div>
+        <p>美国 NBC 1977 年出品的科幻剧，1980 年由中央电视台译制播出，是中国大陆引进的第一部科幻连续剧。从海里来的“类人”麦克·哈里斯在水下像一艘船一样快，能替科考队采集需要的东西。对当年的厂区孩子来说，这是第一次在电视上遇到“科幻”和“每周追更”。</p>
       </article>
     </div>
     <p class="soft reveal" style="margin-top:26px;font-size:13px">海报均为公开历史资料，仅作课程汇报展示之用。</p>
@@ -878,7 +809,7 @@ footer{
       <div class="kicker">References</div>
     </div>
 
-    <p class="reveal">本页文字依据两轮口述采访（2026 年 11 月、12 月，合计约 41 分钟影像）整理，章节标题经过重拟；引号内文字保留受访者原话，仅作必要的错字与标点清理，逐字转写稿另见《声音里的世界·青岛译制片口述记忆 采访文字稿》。影院年代与沿革信息据青岛城市档案类公开资料核对，附于各章“档案补注”。</p>
+    <p class="reveal">本页文字依据两轮口述采访（2026 年 11 月、12 月，合计约 41 分钟影像）整理，章节标题经过重拟；引号内文字保留受访者原话，仅作必要的错字与标点清理，逐字转写稿另见《声音里的世界·青岛译制片口述记忆 采访文字稿》。影院照片与年代信息据青岛城市档案类公开资料核对，出处见下。</p>
 
     <div class="sources reveal d1">
       <a href="https://c.m.163.com/news/a/KJ2C7JED0543B6OX.html" target="_blank" rel="noopener">大光明电影院最早的老照片（网易 / 青岛城市档案）</a>
@@ -889,10 +820,11 @@ footer{
       <a href="http://m.toutiao.com/group/6985461128595800576/" target="_blank" rel="noopener">长春电影制片厂的 21 张照片</a>
       <a href="https://www.goldposter.com/zh/movie/658833/" target="_blank" rel="noopener">《卖花姑娘》海报（GoldPoster）</a>
       <a href="https://huaban.com/pins/1148028855/" target="_blank" rel="noopener">《追捕》中文手绘海报</a>
+      <a href="http://sh.xinhuanet.com/20250122/3ca9a43a80294ab8bfba14449354f86f/c.html" target="_blank" rel="noopener">《大西洋底来的人》1980 年央视引进播出（新华网）</a>
     </div>
 
     <div class="note reveal d2">
-      说明：页面中的影院、译制厂与影片海报图片均来自公开网络历史资料，版权归原作者或收藏者所有，此处仅用于课程汇报与非商业性展示；如需公开发布，建议替换为已获授权的图像。
+      说明：页面中的影院、译制厂与影片海报图片均来自公开网络历史资料，版权归原作者或收藏者所有，此处仅用于课程汇报与非商业性展示。
     </div>
   </div>
 </section>
@@ -903,7 +835,6 @@ footer{
       <h5>声音里的世界</h5>
       <p>青岛译制片口述记忆 · 采访整理</p>
     </div>
-    <p>口述 / 整理：两轮采访记录整理稿<br>页面编辑：2026.12</p>
   </div>
 </footer>
 
